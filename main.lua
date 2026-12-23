@@ -96,7 +96,7 @@ script_key = key
 joinDiscord()
 
 if game.PlaceId == 75616037906915 then
-    loadstring(game:HttpGet("https://api.beeiive.com/files/v4/loaders/13f2c537e1ed6914f4a589a8663ffe28.lua"))()
+    loadstring(game:HttpGet("https://beeiive.com/files/v4/loaders/c3544867636f2ca1321287532bc89ced.lua"))()
 elseif game.PlaceId == 13687899540 then
     loadstring(game:HttpGet("https://api.beeiive.com/files/v4/loaders/c3544867636f2ca1321287532bc89ced.lua"))()
 else
