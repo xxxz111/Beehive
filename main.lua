@@ -37,7 +37,17 @@ local Key = (validKey(script_key) and script_key)
 
 if not validKey(Key) and isfile and readfile and isfile('BeehiveShop/.key') then
   pcall(function()
-    local raw = tostring(readfile('BeehiveShop/.key') or '')
+    local raw = tostring(readfile('BeehiveShop/.key') or ''):gsub('\r', '')
+    local l1, l2 = raw:match('^%s*([^\n]+)\n%s*([^\n]+)')
+    if l1 and l2 then
+      local exp = tonumber((l1:gsub('^%s*(.-)%s*$', '%1')))
+      local k = l2:gsub('^%s*(.-)%s*$', '%1')
+      if exp ~= nil and validKey(k) then
+        if exp > 0 and exp < os.time() then return end
+        Key = k
+        return
+      end
+    end
     local ok, data = pcall(function() return game:GetService('HttpService'):JSONDecode(raw) end)
     local candidate = raw
     if ok and type(data) == 'table' and type(data.key) == 'string' then
