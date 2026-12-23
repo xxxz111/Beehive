@@ -27,8 +27,16 @@ if not guiParent and LocalPlayer then
 end
 
 local GET_KEY_LINK = "https://beeiive.com/get-key?slug=Beehive-Shop"
+local genv = (typeof(getgenv) == "function" and getgenv()) or _G
+
+pcall(function()
+    if genv._BEEHIVE_KEY_GUI and typeof(genv._BEEHIVE_KEY_GUI.Destroy) == "function" then
+        genv._BEEHIVE_KEY_GUI:Destroy()
+    end
+end)
 
 a["1"] = Instance.new("ScreenGui", guiParent)
+genv._BEEHIVE_KEY_GUI = a["1"]
 a["1"]["IgnoreGuiInset"] = true
 a["1"]["DisplayOrder"] = 2147483647
 a["1"]["ScreenInsets"] = Enum.ScreenInsets.DeviceSafeInsets
@@ -137,15 +145,15 @@ a["e"]["Position"] = UDim2.new(0.18286, 0, 0.94381, 0)
 a["e"].MouseButton1Click:Connect(
     function()
         local entered = tostring(a["a"].Text or ""):gsub("^%s*(.-)%s*$", "%1")
-        if entered == "" then
-            a["9"]["Text"] = "Please enter your key first."
+        if entered == "" or entered == "KEY" or entered == "Key here" or entered == "PUT KEY HERE" then
+            a["9"]["Text"] = "Please enter a valid key."
             a["9"]["TextColor3"] = Color3.fromRGB(248, 113, 113)
             return
         end
-        local genv = (typeof(getgenv) == "function" and getgenv()) or _G
         genv.script_key = entered
         genv.BEEIIVE_KEY = entered
         script_key = entered
+        genv._BEEHIVE_KEY_GUI = nil
         a["1"]:Destroy()
 
         a = nil
