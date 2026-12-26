@@ -7,6 +7,8 @@ if game.PlaceId == 75616037906915 then -- Projeto Remasterizado
   loaderUrl = "https://api.beeiive.com/files/v4/loaders/13f2c537e1ed6914f4a589a8663ffe28.lua"
 elseif game.PlaceId == 13687899540 then -- Cold War
   loaderUrl = "https://api.beeiive.com/files/v4/loaders/c3544867636f2ca1321287532bc89ced.lua"
+elseif game.PlaceId == 537413528 then -- Build A Boat For Treasure
+  loaderUrl = "https://api.beeiive.com/files/v4/loaders/596c43b40a964712bfc8892471851c75.lua"
 else
   pcall(function()
     game:GetService("StarterGui"):SetCore("SendNotification", {
@@ -68,7 +70,7 @@ if not validKey(Key) then
   local uiOk = false
   task.spawn(function()
     local ok = pcall(function()
-      loadstring(game:HttpGet("https://raw.githubusercontent.com/xxxz111/Beehive/refs/heads/main/free_key_ui.lua"))()
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/xxxz111/Beehive/refs/heads/main/key.lua"))()
     end)
     uiOk = ok
     if not ok then
@@ -89,11 +91,12 @@ script_key = Key
 
 local function Discord()
   pcall(function()
-    if isfile and writefile and not isfile('BeehiveShop/.invited') then
+    if isfile and writefile and not isfile('BeehiveShop/JoinedDiscord.discord') then
       if makefolder and (not isfolder or not isfolder('BeehiveShop')) then
         makefolder('BeehiveShop')
       end
-      writefile('BeehiveShop/.invited', 'true')
+      local okDate, stamp = pcall(os.date, 'Joined at %Y-%m-%d %H:%M:%S')
+      writefile('BeehiveShop/JoinedDiscord.discord', (okDate and type(stamp) == 'string' and stamp) or ('Joined at ' .. tostring(os.time())))
       local discordInvite = "https://discord.gg/d2HQUTqPGe"
       local http_request = (syn and syn.request) or (http and http.request) or http_request or request
       if http_request then
